@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a focused improvement.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is difficult or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the user-facing result rather than only an implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: platforms
+    attributes:
+      label: Platform and compatibility considerations
+      description: Explain expected Windows, macOS, Linux, codec, or player behavior.
+  - type: checkboxes
+    id: local
+    attributes:
+      label: Privacy model
+      options:
+        - label: This proposal keeps user media local or clearly explains why networking is necessary.
+          required: true

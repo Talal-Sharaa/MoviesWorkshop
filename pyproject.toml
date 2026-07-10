@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movies-workshop"
+version = "1.0.0"
+description = "Cross-platform subtitle burning and target-size video compression powered by FFmpeg."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Talal Sharaa" }]
+keywords = ["ffmpeg", "subtitles", "video", "compression", "nvenc", "hevc"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video :: Conversion",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+movies-workshop = "movies_workshop.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Talal-Sharaa/MoviesWorkshop"
+Documentation = "https://github.com/Talal-Sharaa/MoviesWorkshop#readme"
+Issues = "https://github.com/Talal-Sharaa/MoviesWorkshop/issues"
+Source = "https://github.com/Talal-Sharaa/MoviesWorkshop"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["movies_workshop"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 35
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [".devdeps", ".test-venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_subtitles.py" = ["RUF001"]
